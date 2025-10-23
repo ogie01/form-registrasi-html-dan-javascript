@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        form {
+            max-width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        div {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="registrationForm">
+        <h2>Registrasi</h2>
+
+        <div>
+            <label for="namaDepan">Nama Depan</label>
+            <input type="text" id="namaDepan" name="namaDepan" required>
+        </div>
+
+        <div>
+            <label for="namaBelakang">Nama Belakang</label>
+            <input type="text" id="namaBelakang" name="namaBelakang">
+        </div>
+
+        <button type="submit" id="submitButton">Tampilkan Nama Lengkap</button>
+    </form>
+
+    <script>
+        // Mendapatkan elemen form
+        const form = document.getElementById('registrationForm');
+
+        // Menambahkan 'event listener' untuk saat form disubmit
+        form.addEventListener('submit', function(event) {
+            // Mencegah pengiriman form default (yang akan me-reload halaman)
+            event.preventDefault();
+
+            // Mendapatkan nilai dari input
+            const namaDepan = document.getElementById('namaDepan').value.trim();
+            const namaBelakang = document.getElementById('namaBelakang').value.trim();
+
+            // Menggabungkan nama lengkap
+            const namaLengkap = `${namaDepan} ${namaBelakang}`.trim();
+
+            // Memunculkan log ke console
+            console.log(`Nama Lengkap : ${namaLengkap}`);
+            
+        });
+    </script>
+
+</body>
+</html>
